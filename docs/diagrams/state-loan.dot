@@ -1,0 +1,15 @@
+digraph state_loan { graph [rankdir=LR, compound=true, nodesep=0.7, ranksep=1.2, fontname="Helvetica", label="Loan statechart (LoanStatus, with derived Overdue substate)", labelloc=t, fontsize=17, pad=0.3];
+node [shape=box, style="rounded,filled", fillcolor="#FAF3F3", color="#5A1F28", penwidth=1.4, fontname="Helvetica", fontsize=12, margin="0.25,0.12"];
+edge [fontname="Helvetica", fontsize=10, color="#333333", arrowhead=vee];
+start [shape=circle, style=filled, fillcolor=black, label="", width=0.22];
+subgraph cluster_active { label=<<B>Active</B>>; style="rounded"; color="#5A1F28"; penwidth=1.6; fontsize=13;
+istart [shape=circle, style=filled, fillcolor=black, label="", width=0.16];
+OnTime [label="On time"]; Overdue [fillcolor="#F8D7D7"];
+istart -> OnTime; OnTime -> Overdue [label="organization date passes\nagreedDueDate"]; }
+Closed; end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15];
+start -> istart [lhead=cluster_active, label="staff checks out\n[request Approved,\ndue date ≥ checkout date]"];
+Overdue -> Closed [ltail=cluster_active, label="staff records return\n[return date ≥ checkout date,\nnot in the future]\n/ item → Available or Unavailable"];
+Closed -> end;
+n0 [shape=note, style=filled, fillcolor="#FFF8DC", color="#999999", fontsize=10, label="FR-19: Overdue is computed on every read\l(isLoanOverdue), never stored.\l"]; n0 -> Overdue [style=dotted, arrowhead=none];
+n1 [shape=note, style=filled, fillcolor="#FFF8DC", color="#999999", fontsize=10, label="FR-22: Closed loans stay in history\lwith dates and condition notes.\l"]; n1 -> Closed [style=dotted, arrowhead=none];
+}

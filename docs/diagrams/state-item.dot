@@ -1,0 +1,22 @@
+digraph state_item { graph [rankdir=LR, nodesep=0.7, ranksep=1.3, fontname="Helvetica", label="Item statechart (ItemStatus)", labelloc=t, fontsize=17, pad=0.3]; 
+node [shape=box, style="rounded,filled", fillcolor="#FAF3F3", color="#5A1F28", penwidth=1.4, fontname="Helvetica", fontsize=12, margin="0.25,0.12"];
+edge [fontname="Helvetica", fontsize=10, color="#333333", arrowhead=vee];
+start [shape=circle, style=filled, fillcolor=black, label="", width=0.22];
+Available;
+Held;
+CheckedOut;
+Unavailable;
+start -> Available [label="admin creates item\n[status = Available]"];
+start -> Unavailable [label="admin creates item\n[status = Unavailable]"];
+Available -> Held [label="staff approves request\n[item Available]\n/ log RequestApproved"];
+Held -> Available [label="staff cancels uncollected hold\n/ log HoldCancelled"];
+Held -> CheckedOut [label="staff records checkout\n/ create Active Loan"];
+CheckedOut -> Available [label="staff records return\n[condition acceptable]"];
+CheckedOut -> Unavailable [label="staff records return\n[needs attention]"];
+Available -> Unavailable [label="admin edits item\n(take out of circulation)"];
+Unavailable -> Available [label="staff/admin clears item\n/ log ItemCleared"];
+n0 [shape=note, style=filled, fillcolor="#FFF8DC", color="#999999", fontsize=10, label="INV-01: one hold per item.\lOther requests stay Pending\land cannot be approved.\l"];
+n0 -> Held [style=dotted, arrowhead=none];
+n1 [shape=note, style=filled, fillcolor="#FFF8DC", color="#999999", fontsize=10, label="FR-21: only explicit clearance\lreturns it to Available.\lBorrowers cannot request it.\l"];
+n1 -> Unavailable [style=dotted, arrowhead=none];
+}

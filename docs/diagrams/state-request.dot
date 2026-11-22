@@ -1,0 +1,21 @@
+digraph state_request { graph [rankdir=LR, nodesep=0.7, ranksep=1.3, fontname="Helvetica", label="Request statechart (RequestStatus)", labelloc=t, fontsize=17, pad=0.3]; 
+node [shape=box, style="rounded,filled", fillcolor="#FAF3F3", color="#5A1F28", penwidth=1.4, fontname="Helvetica", fontsize=12, margin="0.25,0.12"];
+edge [fontname="Helvetica", fontsize=10, color="#333333", arrowhead=vee];
+start [shape=circle, style=filled, fillcolor=black, label="", width=0.22];
+Pending;
+Approved;
+Rejected;
+Cancelled;
+Fulfilled;
+end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.15];
+start -> Pending [label="borrower submits\n[item Available, intended use given,\nreturn date after today]"];
+Pending -> Approved [label="staff approves\n[item still Available]\n/ item → Held"];
+Pending -> Rejected [label="staff rejects [reason given]\n/ reason shown to borrower"];
+Approved -> Fulfilled [label="staff checks out\n/ create Loan, item → CheckedOut"];
+Approved -> Cancelled [label="staff cancels hold\n/ item → Available"];
+Rejected -> end [label=""];
+Fulfilled -> end [label=""];
+Cancelled -> end [label=""];
+n0 [shape=note, style=filled, fillcolor="#FFF8DC", color="#999999", fontsize=10, label="AC-02: if another request already holds\lthe item, approve fails with 409 Conflict\land this request stays Pending.\l"];
+n0 -> Pending [style=dotted, arrowhead=none];
+}
