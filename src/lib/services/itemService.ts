@@ -25,7 +25,9 @@ const itemSelect = {
 
 type ItemRecord = Prisma.ItemGetPayload<{ select: typeof itemSelect }>;
 
-// conditionNotes is present only for staff and administrators.
+/**
+ * conditionNotes is present only for staff and administrators.
+ */
 export type CatalogItem = Omit<ItemRecord, "conditionNotes"> & { conditionNotes?: string };
 
 // FR-07 promises borrowers availability and description; condition notes stay with staff.
@@ -143,7 +145,9 @@ function assertStatusChangeAllowed(from: ItemStatus, to: ItemStatus) {
   );
 }
 
-// FR-21, NFR-06: explicit clearance is the only way from Unavailable back to Available.
+/**
+ * FR-21, NFR-06: explicit clearance is the only way from Unavailable back to Available.
+ */
 export async function clearItem(
   actorId: string,
   id: string,

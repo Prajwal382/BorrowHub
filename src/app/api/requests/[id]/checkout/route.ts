@@ -4,7 +4,9 @@ import { STAFF_ROLES } from "@/lib/auth/permissions";
 import { checkoutRequest } from "@/lib/services/loanService";
 import { checkoutSchema } from "@/lib/validation/loans";
 
-// FR-02, FR-15, FR-16, FR-17
+/**
+ * FR-02, FR-15, FR-16, FR-17
+ */
 export const POST = apiHandler<RouteContext<"/api/requests/[id]/checkout">>(
   async (request, context) => {
     const staff = await requireRole(...STAFF_ROLES);

@@ -21,7 +21,9 @@ export const rejectRequestSchema = z.object({
     .max(500, "Reason must be 500 characters or fewer."),
 });
 
-// A bad filter in a URL falls back to the default rather than failing the whole page.
+/**
+ * A bad filter in a URL falls back to the default rather than failing the whole page.
+ */
 export const requestQuerySchema = z.object({
   status: z.enum(RequestStatus).optional().catch(undefined),
   page: z.coerce.number().int().min(1).max(1_000_000).catch(1),

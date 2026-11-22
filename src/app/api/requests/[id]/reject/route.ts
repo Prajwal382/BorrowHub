@@ -4,7 +4,9 @@ import { STAFF_ROLES } from "@/lib/auth/permissions";
 import { rejectRequest } from "@/lib/services/requestService";
 import { rejectRequestSchema } from "@/lib/validation/requests";
 
-// FR-02, FR-11
+/**
+ * FR-02, FR-11
+ */
 export const POST = apiHandler<RouteContext<"/api/requests/[id]/reject">>(
   async (request, context) => {
     const staff = await requireRole(...STAFF_ROLES);

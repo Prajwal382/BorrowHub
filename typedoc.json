@@ -1,0 +1,27 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "BorrowHub API",
+  "entryPoints": [
+    "src/lib/services/*.ts",
+    "src/lib/auth/*.ts",
+    "src/lib/api/*.ts",
+    "src/lib/validation/*.ts",
+    "src/lib/errors.ts",
+    "src/lib/dates.ts",
+    "src/lib/itemStatus.ts",
+    "src/lib/requestStatus.ts",
+    "src/lib/search.ts",
+    "src/app/api/**/route.ts",
+    "src/proxy.ts"
+  ],
+  "entryPointStrategy": "expand",
+  "out": "docs/api",
+  "readme": "README.md",
+  "excludePrivate": true,
+  "excludeExternals": true,
+  "skipErrorChecking": true,
+  "navigationLinks": {
+    "GitHub": "https://github.com/Prajwal382/BorrowHub"
+  },
+  "highlightLanguages": ["typescript", "javascript", "json", "bash", "powershell", "sql"]
+}

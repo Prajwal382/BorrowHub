@@ -3,7 +3,9 @@ import { ItemStatus, LoanStatus } from "@/generated/prisma/enums";
 import { dateOnlySchema } from "@/lib/validation/dates";
 import { MAX_SEARCH_LENGTH } from "@/lib/validation/items";
 
-// FR-15: there is deliberately no borrower field. The loan's borrower comes from the hold.
+/**
+ * FR-15: there is deliberately no borrower field. The loan's borrower comes from the hold.
+ */
 export const checkoutSchema = z
   .object({
     checkoutDate: dateOnlySchema("Choose a checkout date.", "Choose a valid checkout date."),
@@ -39,7 +41,9 @@ export const returnSchema = z.object({
   ),
 });
 
-// A bad filter in a URL falls back to the default rather than failing the whole page.
+/**
+ * A bad filter in a URL falls back to the default rather than failing the whole page.
+ */
 export const loanQuerySchema = z.object({
   q: z.string().trim().max(MAX_SEARCH_LENGTH).optional().catch(undefined),
   status: z.enum(LoanStatus).optional().catch(undefined),

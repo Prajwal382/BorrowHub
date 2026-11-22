@@ -2,7 +2,9 @@ import { AuditAction, Prisma, Role } from "@/generated/prisma/client";
 import { isWriteConflict, prisma } from "@/lib/db";
 import { ConflictError, ForbiddenError, NotFoundError } from "@/lib/errors";
 
-// NFR-01: the password hash is left out of everything except the login lookup.
+/**
+ * NFR-01: the password hash is left out of everything except the login lookup.
+ */
 export const publicUserSelect = {
   id: true,
   email: true,
@@ -23,8 +25,10 @@ export function listUsers(): Promise<PublicUser[]> {
   });
 }
 
-// FR-03, NFR-06. Administrators cannot change their own role, which always leaves one
-// administrator. Serializable isolation stops two administrators demoting each other at once.
+/**
+ * FR-03, NFR-06. Administrators cannot change their own role, which always leaves one
+ * administrator. Serializable isolation stops two administrators demoting each other at once.
+ */
 export async function changeUserRole(
   actorId: string,
   targetId: string,

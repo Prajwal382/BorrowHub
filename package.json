@@ -16,7 +16,8 @@
     "db:seed": "prisma db seed",
     "db:reset": "prisma migrate reset",
     "db:backup": "node scripts/db-backup.mjs",
-    "db:restore": "node scripts/db-restore.mjs"
+    "db:restore": "node scripts/db-restore.mjs",
+    "docs:api": "typedoc"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
@@ -44,6 +45,7 @@
     "prisma": "7.10.1",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
+    "typedoc": "^0.28.20",
     "typescript": "^5",
     "vitest": "^5.0.5"
   }

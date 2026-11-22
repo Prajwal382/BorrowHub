@@ -12,7 +12,9 @@ export const GET = apiHandler<RouteContext<"/api/items/[id]">>(async (_request, 
   return Response.json({ item: await getItem(id, user.role) });
 });
 
-// FR-05: only an administrator can update items.
+/**
+ * FR-05: only an administrator can update items.
+ */
 export const PATCH = apiHandler<RouteContext<"/api/items/[id]">>(async (request, context) => {
   const admin = await requireRole(Role.Administrator);
   const { id } = await context.params;

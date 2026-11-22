@@ -7,7 +7,9 @@ export const ITEM_STATUS_LABELS: Record<ItemStatus, string> = {
   [ItemStatus.Unavailable]: "Unavailable",
 };
 
-// FR-08: held, checked-out, and unavailable items cannot receive new requests.
+/**
+ * FR-08: held, checked-out, and unavailable items cannot receive new requests.
+ */
 export function isRequestable(status: ItemStatus) {
   return status === ItemStatus.Available;
 }

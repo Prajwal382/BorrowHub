@@ -1,6 +1,8 @@
 export type FieldErrors = Record<string, string[] | undefined>;
 
-// Services throw these. The API layer turns them into HTTP responses (NFR-02).
+/**
+ * Services throw these. The API layer turns them into HTTP responses (NFR-02).
+ */
 export class AppError extends Error {
   constructor(
     readonly status: number,

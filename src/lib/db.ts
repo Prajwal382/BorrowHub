@@ -18,8 +18,10 @@ if (process.env.NODE_ENV !== "production") {
   globalForPrisma.prisma = prisma;
 }
 
-// A transaction lost a race with another one. Prisma reports this as P2034 inside a query,
-// but the pg adapter throws a raw DriverAdapterError when the conflict surfaces at commit.
+/**
+ * A transaction lost a race with another one. Prisma reports this as P2034 inside a query,
+ * but the pg adapter throws a raw DriverAdapterError when the conflict surfaces at commit.
+ */
 export function isWriteConflict(error: unknown) {
   if (error instanceof Prisma.PrismaClientKnownRequestError) {
     return error.code === "P2034";

@@ -9,7 +9,9 @@ const emailSchema = z
   .toLowerCase()
   .pipe(z.email("Enter a valid email address.").max(254, "That email address is too long."));
 
-// NFR-02: every input is validated on the server with an actionable message.
+/**
+ * NFR-02: every input is validated on the server with an actionable message.
+ */
 export const registerSchema = z.object({
   name: z
     .string("Enter your name.")

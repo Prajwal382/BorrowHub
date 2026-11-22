@@ -11,8 +11,10 @@ const PUBLIC_PATHS = new Set([
   "/api/auth/logout",
 ]);
 
-// FR-01: an early check that a valid session cookie exists. Roles and ownership are decided
-// by the server-side guards on each page and route handler (FR-02), never here.
+/**
+ * FR-01: an early check that a valid session cookie exists. Roles and ownership are decided
+ * by the server-side guards on each page and route handler (FR-02), never here.
+ */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (PUBLIC_PATHS.has(pathname)) {

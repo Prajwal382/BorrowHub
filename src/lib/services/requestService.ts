@@ -28,7 +28,9 @@ const requestSelect = {
 
 type RequestRecord = Prisma.RequestGetPayload<{ select: typeof requestSelect }>;
 
-// decidedBy and cancelledBy are present only for staff and administrators.
+/**
+ * decidedBy and cancelledBy are present only for staff and administrators.
+ */
 export type RequestView = Omit<RequestRecord, "decidedBy" | "cancelledBy"> &
   Partial<Pick<RequestRecord, "decidedBy" | "cancelledBy">>;
 
@@ -47,7 +49,9 @@ async function viewAs(id: string, role: Role): Promise<RequestView> {
   return forRole(request, role);
 }
 
-// FR-09, FR-10, FR-08: a request is for one available item, with a return date after today.
+/**
+ * FR-09, FR-10, FR-08: a request is for one available item, with a return date after today.
+ */
 export async function createRequest(
   borrowerId: string,
   input: CreateRequestInput,
@@ -84,7 +88,9 @@ export async function createRequest(
   }
 }
 
-// FR-04: borrowers only ever list their own requests.
+/**
+ * FR-04: borrowers only ever list their own requests.
+ */
 export async function listRequests(actor: Actor, { status, page: requested }: RequestQuery) {
   const where: Prisma.RequestWhereInput = {
     ...(!isStaff(actor.role) && { borrowerId: actor.id }),
@@ -112,7 +118,9 @@ export async function listRequests(actor: Actor, { status, page: requested }: Re
   };
 }
 
-// FR-04, AC-06: another borrower's request looks exactly like one that does not exist.
+/**
+ * FR-04, AC-06: another borrower's request looks exactly like one that does not exist.
+ */
 export async function getRequest(id: string, actor: Actor): Promise<RequestView> {
   const request = await prisma.request.findUnique({ where: { id }, select: requestSelect });
   if (!request) {
@@ -168,8 +176,10 @@ function requestReferences(tx: Prisma.TransactionClient, id: string) {
   });
 }
 
-// FR-12, FR-13, INV-01, AC-02: the WHERE clauses make the checks and the writes one atomic
-// step. When staff race, the second waits on the row lock or the one-hold index, then fails.
+/**
+ * FR-12, FR-13, INV-01, AC-02: the WHERE clauses make the checks and the writes one atomic
+ * step. When staff race, the second waits on the row lock or the one-hold index, then fails.
+ */
 export async function approveRequest(actorId: string, id: string): Promise<RequestView> {
   await inDecisionTransaction(async (tx) => {
     const { count } = await tx.request.updateMany({
@@ -203,7 +213,9 @@ export async function approveRequest(actorId: string, id: string): Promise<Reque
   return viewAs(id, Role.Staff);
 }
 
-// FR-11: a rejection records a reason the borrower can see.
+/**
+ * FR-11: a rejection records a reason the borrower can see.
+ */
 export async function rejectRequest(
   actorId: string,
   id: string,
@@ -236,7 +248,9 @@ export async function rejectRequest(
   return viewAs(id, Role.Staff);
 }
 
-// FR-14, AC-07: an Approved request is an uncollected hold, as checkout moves it to Fulfilled.
+/**
+ * FR-14, AC-07: an Approved request is an uncollected hold, as checkout moves it to Fulfilled.
+ */
 export async function cancelHold(actorId: string, id: string): Promise<RequestView> {
   await inDecisionTransaction(async (tx) => {
     const { count } = await tx.request.updateMany({

@@ -51,7 +51,9 @@ export const updateItemSchema = z.object(itemFields).partial();
 
 export const clearItemSchema = z.object({ conditionNotes: itemFields.conditionNotes.optional() });
 
-// A bad filter in a URL falls back to the default rather than failing the whole page.
+/**
+ * A bad filter in a URL falls back to the default rather than failing the whole page.
+ */
 export const catalogQuerySchema = z.object({
   q: z.string().trim().max(MAX_SEARCH_LENGTH).optional().catch(undefined),
   category: z.string().trim().max(60).optional().catch(undefined),

@@ -1,5 +1,7 @@
-// SRS 2.2: dates are evaluated in one configured organization time zone. Formatting with it
-// here also fails at startup if ORG_TIME_ZONE is not a real time zone.
+/**
+ * SRS 2.2: dates are evaluated in one configured organization time zone. Formatting with it
+ * here also fails at startup if ORG_TIME_ZONE is not a real time zone.
+ */
 export const ORG_TIME_ZONE = process.env.ORG_TIME_ZONE || "America/Chicago";
 
 const orgDateFormat = new Intl.DateTimeFormat("en-CA", {
@@ -21,7 +23,9 @@ const dateOnlyFormat = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
 });
 
-// Dates without a time are represented as midnight UTC, matching Prisma's @db.Date columns.
+/**
+ * Dates without a time are represented as midnight UTC, matching Prisma's @db.Date columns.
+ */
 export function parseDateOnly(value: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return null;
@@ -35,7 +39,9 @@ export function toDateOnlyString(date: Date) {
   return date.toISOString().slice(0, 10);
 }
 
-// The current calendar date in the organization, as a date-only value.
+/**
+ * The current calendar date in the organization, as a date-only value.
+ */
 export function orgToday(now: Date = new Date()) {
   return new Date(`${orgDateFormat.format(now)}T00:00:00.000Z`);
 }

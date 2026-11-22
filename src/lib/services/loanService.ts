@@ -38,12 +38,16 @@ const loanSelect = {
 
 type LoanRecord = Prisma.LoanGetPayload<{ select: typeof loanSelect }>;
 
-// checkedOutBy and returnedBy are present only for staff and administrators.
+/**
+ * checkedOutBy and returnedBy are present only for staff and administrators.
+ */
 export type LoanView = Omit<LoanRecord, "checkedOutBy" | "returnedBy"> &
   Partial<Pick<LoanRecord, "checkedOutBy" | "returnedBy">> & { overdue: boolean };
 
-// FR-19, SRS section 4: Overdue is derived on every read and never stored. A loan due today is
-// not overdue until the organization's date has moved past it.
+/**
+ * FR-19, SRS section 4: Overdue is derived on every read and never stored. A loan due today is
+ * not overdue until the organization's date has moved past it.
+ */
 export function isLoanOverdue(
   loan: { status: LoanStatus; agreedDueDate: Date },
   now: Date = new Date(),
@@ -60,9 +64,11 @@ function forRole(loan: LoanRecord, role: Role, now: Date): LoanView {
   };
 }
 
-// FR-15, FR-16, FR-17, NFR-03, INV-01: one transaction moves the hold to Fulfilled, the item to
-// Checked out, and creates the loan. The conditional updates mean a repeated or racing submission
-// matches nothing, and the unique request ID stops a second loan regardless.
+/**
+ * FR-15, FR-16, FR-17, NFR-03, INV-01: one transaction moves the hold to Fulfilled, the item to
+ * Checked out, and creates the loan. The conditional updates mean a repeated or racing submission
+ * matches nothing, and the unique request ID stops a second loan regardless.
+ */
 export async function checkoutRequest(
   actorId: string,
   requestId: string,
@@ -146,7 +152,9 @@ export async function checkoutRequest(
   return forRole(loan, Role.Staff, now);
 }
 
-// FR-04, FR-18: borrowers only ever list their own loans.
+/**
+ * FR-04, FR-18: borrowers only ever list their own loans.
+ */
 export async function listLoans(
   actor: Actor,
   { q, status, overdue, page: requested }: LoanQuery,
@@ -194,9 +202,11 @@ export async function listLoans(
   };
 }
 
-// FR-20, FR-21, FR-22, NFR-03, AC-05: one transaction closes the loan and releases or flags the
-// item. The conditional updates mean a repeated return matches nothing, and the closed loan stays
-// as permanent history.
+/**
+ * FR-20, FR-21, FR-22, NFR-03, AC-05: one transaction closes the loan and releases or flags the
+ * item. The conditional updates mean a repeated return matches nothing, and the closed loan stays
+ * as permanent history.
+ */
 export async function returnLoan(
   actorId: string,
   loanId: string,
@@ -276,7 +286,9 @@ export async function returnLoan(
   return forRole(loan, Role.Staff, now);
 }
 
-// FR-04, AC-06: another borrower's loan looks exactly like one that does not exist.
+/**
+ * FR-04, AC-06: another borrower's loan looks exactly like one that does not exist.
+ */
 export async function getLoan(id: string, actor: Actor, now: Date = new Date()): Promise<LoanView> {
   const loan = await prisma.loan.findUnique({ where: { id }, select: loanSelect });
   if (!loan) {

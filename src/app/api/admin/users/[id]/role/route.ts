@@ -4,7 +4,9 @@ import { requireRole } from "@/lib/auth/guards";
 import { changeUserRole } from "@/lib/services/userService";
 import { changeRoleSchema } from "@/lib/validation/auth";
 
-// FR-03: only an administrator can change a role.
+/**
+ * FR-03: only an administrator can change a role.
+ */
 export const PATCH = apiHandler<RouteContext<"/api/admin/users/[id]/role">>(
   async (request, context) => {
     const actor = await requireRole(Role.Administrator);

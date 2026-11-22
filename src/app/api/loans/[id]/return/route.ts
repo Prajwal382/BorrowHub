@@ -4,7 +4,9 @@ import { STAFF_ROLES } from "@/lib/auth/permissions";
 import { returnLoan } from "@/lib/services/loanService";
 import { returnSchema } from "@/lib/validation/loans";
 
-// FR-02, FR-20, FR-21
+/**
+ * FR-02, FR-20, FR-21
+ */
 export const POST = apiHandler<RouteContext<"/api/loans/[id]/return">>(async (request, context) => {
   const staff = await requireRole(...STAFF_ROLES);
   const { id } = await context.params;

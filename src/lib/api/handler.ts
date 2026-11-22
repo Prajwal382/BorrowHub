@@ -8,8 +8,10 @@ function errorResponse(status: number, code: string, message: string, fields?: F
   return Response.json({ error: { code, message, fields } }, { status });
 }
 
-// NFR-02: expected failures return an actionable message; anything unexpected is logged on
-// the server and hidden from the client.
+/**
+ * NFR-02: expected failures return an actionable message; anything unexpected is logged on
+ * the server and hidden from the client.
+ */
 export function apiHandler<Context = unknown>(handler: Handler<Context>): Handler<Context> {
   return async (request, context) => {
     try {

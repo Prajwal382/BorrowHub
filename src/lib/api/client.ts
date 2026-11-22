@@ -3,7 +3,9 @@ import type { FieldErrors } from "@/lib/errors";
 export type ApiResult<Data> =
   { ok: true; data: Data } | { ok: false; message: string; fields?: FieldErrors };
 
-// Browser helper for submitting forms to the API routes.
+/**
+ * Browser helper for submitting forms to the API routes.
+ */
 export async function sendJson<Data = unknown>(
   url: string,
   method: "POST" | "PATCH",

@@ -7,12 +7,16 @@ import type { LoginInput, RegisterInput } from "@/lib/validation/auth";
 
 const BCRYPT_ROUNDS = 12;
 
-// NFR-01: bcrypt generates a unique salt per hash; plaintext is never stored.
+/**
+ * NFR-01: bcrypt generates a unique salt per hash; plaintext is never stored.
+ */
 export function hashPassword(password: string) {
   return bcrypt.hash(password, BCRYPT_ROUNDS);
 }
 
-// FR-03: self-registration always creates a Borrower, whatever the request contained.
+/**
+ * FR-03: self-registration always creates a Borrower, whatever the request contained.
+ */
 export async function registerUser(input: RegisterInput): Promise<PublicUser> {
   const passwordHash = await hashPassword(input.password);
   try {
@@ -30,8 +34,10 @@ export async function registerUser(input: RegisterInput): Promise<PublicUser> {
 
 let dummyHash: Promise<string> | undefined;
 
-// FR-01: unknown emails still run a bcrypt comparison, so response time and the error
-// message do not reveal which email addresses have accounts.
+/**
+ * FR-01: unknown emails still run a bcrypt comparison, so response time and the error
+ * message do not reveal which email addresses have accounts.
+ */
 export async function authenticateUser(input: LoginInput): Promise<PublicUser> {
   const user = await prisma.user.findUnique({
     where: { email: input.email },
