@@ -57,3 +57,12 @@ export function formatDateOnly(date: Date) {
 export function formatDateTime(date: Date) {
   return orgDateTimeFormat.format(date);
 }
+
+/**
+ * Whether a date-only due date falls between today and `withinDays` days from today, inclusive,
+ * in the organization's time zone. A date already in the past is overdue, not due soon.
+ */
+export function isDueSoon(dueDate: Date, now: Date = new Date(), withinDays = 2) {
+  const today = orgToday(now);
+  return dueDate >= today && dueDate <= addDays(today, withinDays);
+}

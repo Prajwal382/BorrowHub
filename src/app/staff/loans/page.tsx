@@ -68,7 +68,11 @@ async function StaffLoans({ searchParams }: Pick<PageProps<"/staff/loans">, "sea
                   </Link>{" "}
                   <span className="font-normal text-muted">({loan.item.itemCode})</span>
                 </h2>
-                <LoanStatusBadge status={loan.status} overdue={loan.overdue} />
+                <LoanStatusBadge
+                  status={loan.status}
+                  overdue={loan.overdue}
+                  dueDate={loan.agreedDueDate}
+                />
               </div>
               <dl className="mt-2 grid gap-x-4 gap-y-1 sm:grid-cols-[auto_1fr]">
                 <dt className="text-sm font-semibold text-muted">Borrower</dt>

@@ -3,6 +3,7 @@ import {
   addDays,
   formatDateOnly,
   formatDateTime,
+  isDueSoon,
   orgToday,
   ORG_TIME_ZONE,
   parseDateOnly,
@@ -48,5 +49,25 @@ describe("date-only values", () => {
 
   it("adds days", () => {
     expect(toDateOnlyString(addDays(new Date("2026-12-31T00:00:00Z"), 1))).toBe("2027-01-01");
+  });
+});
+
+describe("due soon", () => {
+  // 2026-11-10 in Chicago.
+  const now = new Date("2026-11-10T18:00:00Z");
+
+  it.each([
+    ["2026-11-09", false], // overdue, not due soon
+    ["2026-11-10", true],
+    ["2026-11-11", true],
+    ["2026-11-12", true],
+    ["2026-11-13", false],
+  ])("treats a loan due %s as due soon: %s", (due, expected) => {
+    expect(isDueSoon(parseDateOnly(due)!, now)).toBe(expected);
+  });
+
+  it("uses the organization's date, not UTC", () => {
+    // Already 2026-11-11 in UTC, but still 2026-11-10 in Chicago.
+    expect(isDueSoon(parseDateOnly("2026-11-10")!, new Date("2026-11-11T05:00:00Z"))).toBe(true);
   });
 });
