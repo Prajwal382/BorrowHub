@@ -9,15 +9,27 @@ import { ItemStatus, Role } from "@/generated/prisma/enums";
 import { requirePageUser } from "@/lib/auth/guards";
 import { ITEM_STATUS_LABELS } from "@/lib/itemStatus";
 import { listCategories, searchItems } from "@/lib/services/itemService";
-import { catalogQuerySchema, MAX_SEARCH_LENGTH, type CatalogQuery } from "@/lib/validation/items";
+import {
+  catalogQuerySchema,
+  MAX_SEARCH_LENGTH,
+  type CatalogQuery,
+  type CatalogSort,
+} from "@/lib/validation/items";
 
 export const metadata: Metadata = { title: "Catalog | BorrowHub" };
 
-function pageHref({ q, category, status }: CatalogQuery, page: number) {
+const SORT_LABELS: Record<CatalogSort, string> = {
+  name: "Name (A–Z)",
+  newest: "Newest",
+  available: "Available first",
+};
+
+function pageHref({ q, category, status, sort }: CatalogQuery, page: number) {
   const params = new URLSearchParams();
   if (q) params.set("q", q);
   if (category) params.set("category", category);
   if (status) params.set("status", status);
+  if (sort) params.set("sort", sort);
   if (page > 1) params.set("page", String(page));
   const search = params.toString();
   return search ? `/catalog?${search}` : "/catalog";
@@ -32,7 +44,7 @@ function SearchForm({ query }: { query: CatalogQuery }) {
       method="get"
       role="search"
       // NFR-04: fixed proportions, as a select otherwise grows to fit its longest category.
-      className="grid grid-cols-1 gap-3 rounded-2xl border border-line bg-sand p-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,1fr)_auto] sm:items-end"
+      className="grid grid-cols-1 gap-3 rounded-2xl border border-line bg-sand p-4 sm:grid-cols-[minmax(0,3fr)_minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end"
     >
       <div className="flex flex-col gap-1">
         <label htmlFor="catalog-q" className="text-sm font-semibold text-muted">
@@ -63,6 +75,23 @@ function SearchForm({ query }: { query: CatalogQuery }) {
           {Object.values(ItemStatus).map((status) => (
             <option key={status} value={status}>
               {ITEM_STATUS_LABELS[status]}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="flex flex-col gap-1">
+        <label htmlFor="catalog-sort" className="text-sm font-semibold text-muted">
+          Sort by
+        </label>
+        <select
+          id="catalog-sort"
+          name="sort"
+          defaultValue={query.sort ?? "name"}
+          className="form-input"
+        >
+          {Object.entries(SORT_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
             </option>
           ))}
         </select>
