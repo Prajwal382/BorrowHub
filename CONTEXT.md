@@ -6,11 +6,11 @@ Read this first when you start work on BorrowHub, whether you are a person or a 
 
 A web application that manages equipment lending for one department or student organization.
 
-| Role          | Can do                                                                                    |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| Borrower      | Browse and search the catalog, request an item, see their own requests, loans and history |
-| Staff         | Approve or reject requests, cancel holds, check items out, record returns, clear items    |
-| Administrator | Everything staff can do, plus create and edit items and change user roles                 |
+| Role          | Can do                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------ |
+| Borrower      | Browse and search the catalog, request an item, see their own requests, loans and history  |
+| Staff         | Approve or reject requests, cancel holds, check items out, record returns, clear items     |
+| Administrator | Everything staff can do, plus create and edit items, change user roles, view the audit log |
 
 ## Source of truth
 
@@ -76,7 +76,7 @@ Statecharts are in [docs/diagrams](docs/diagrams).
 These fill the SRS's open decisions. Do not change them without the team agreeing.
 
 - **Time zone:** all "today" and overdue logic uses `ORG_TIME_ZONE` (default `America/Chicago`) through `src/lib/dates.ts` (FR-19).
-- **Overdue is derived, never stored:** a loan is overdue when it is Active and the organization's date is after its due date.
+- **Overdue is derived, never stored:** a loan is overdue when it is Active and the organization's date is after its due date. "Due soon" (due today or within 2 days) is derived the same way by `isDueSoon`.
 - **Accounts:** anyone can register and always starts as a Borrower. Only an administrator can change roles (FR-03).
 - **Holds never expire automatically.** Staff cancel uncollected holds by hand (FR-14).
 - **Items are never hard-deleted** once history refers to them.
@@ -100,7 +100,7 @@ Do not build these (SRS 2.2): payments, barcode, QR or hardware integration, uni
 | --------------------- | ------------------------------------------------------------------------ |
 | `src/app/`            | Pages and API routes (`api/auth`, `items`, `requests`, `loans`, `admin`) |
 | `src/components/`     | UI components; forms that change data are client components              |
-| `src/lib/services/`   | Business rules: item, request, loan, auth and user services              |
+| `src/lib/services/`   | Business rules: item, request, loan, auth, user and audit services       |
 | `src/lib/auth/`       | Session, guards, ownership checks                                        |
 | `src/lib/validation/` | Zod schemas shared by the API and tests                                  |
 | `src/proxy.ts`        | Redirects signed-out visitors; answers 401 for the API                   |
