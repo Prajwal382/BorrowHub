@@ -44,7 +44,12 @@ export async function UserNav() {
           <NavLink href="/staff/history">History</NavLink>
         </>
       )}
-      {user.role === Role.Administrator && <NavLink href="/admin/users">Users</NavLink>}
+      {user.role === Role.Administrator && (
+        <>
+          <NavLink href="/admin/users">Users</NavLink>
+          <NavLink href="/admin/audit">Audit log</NavLink>
+        </>
+      )}
       <span className="ml-2 flex items-center gap-2 border-l border-cream/25 pl-3">
         <span
           aria-hidden="true"
