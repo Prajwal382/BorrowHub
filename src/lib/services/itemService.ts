@@ -5,6 +5,7 @@ import { ConflictError, NotFoundError } from "@/lib/errors";
 import { containsText } from "@/lib/search";
 import type {
   CatalogQuery,
+  CatalogSort,
   ClearItemInput,
   CreateItemInput,
   UpdateItemInput,
@@ -48,6 +49,14 @@ function catalogWhere({ q, category, status }: CatalogQuery): Prisma.ItemWhereIn
   };
 }
 
+// itemCode breaks ties so pages never repeat or skip an item. "available" relies on Available
+// being the first value of the ItemStatus enum, which PostgreSQL sorts in declaration order.
+const catalogOrderBy: Record<CatalogSort, Prisma.ItemOrderByWithRelationInput[]> = {
+  name: [{ name: "asc" }, { itemCode: "asc" }],
+  newest: [{ createdAt: "desc" }, { itemCode: "asc" }],
+  available: [{ status: "asc" }, { name: "asc" }, { itemCode: "asc" }],
+};
+
 export async function searchItems(query: CatalogQuery, role: Role) {
   const where = catalogWhere(query);
   const total = await prisma.item.count({ where });
@@ -57,7 +66,7 @@ export async function searchItems(query: CatalogQuery, role: Role) {
   const items = await prisma.item.findMany({
     where,
     select: itemSelect,
-    orderBy: [{ name: "asc" }, { itemCode: "asc" }],
+    orderBy: catalogOrderBy[query.sort ?? "name"],
     skip: (page - 1) * CATALOG_PAGE_SIZE,
     take: CATALOG_PAGE_SIZE,
   });

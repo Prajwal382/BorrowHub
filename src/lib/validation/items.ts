@@ -51,6 +51,9 @@ export const updateItemSchema = z.object(itemFields).partial();
 
 export const clearItemSchema = z.object({ conditionNotes: itemFields.conditionNotes.optional() });
 
+export const CATALOG_SORTS = ["name", "newest", "available"] as const;
+export type CatalogSort = (typeof CATALOG_SORTS)[number];
+
 /**
  * A bad filter in a URL falls back to the default rather than failing the whole page.
  */
@@ -58,6 +61,7 @@ export const catalogQuerySchema = z.object({
   q: z.string().trim().max(MAX_SEARCH_LENGTH).optional().catch(undefined),
   category: z.string().trim().max(60).optional().catch(undefined),
   status: z.enum(ItemStatus).optional().catch(undefined),
+  sort: z.enum(CATALOG_SORTS).optional().catch(undefined),
   page: z.coerce.number().int().min(1).max(1_000_000).catch(1),
 });
 

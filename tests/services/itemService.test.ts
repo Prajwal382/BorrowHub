@@ -276,6 +276,40 @@ describe("itemService", () => {
       await expect(names({ status: ItemStatus.Unavailable })).resolves.toEqual(["Boom Mic"]);
     });
 
+    it("sorts by name when asked", async () => {
+      await expect(names({ sort: "name" })).resolves.toEqual([
+        "Boom Mic",
+        "Canon Camera",
+        "Dell Laptop",
+      ]);
+    });
+
+    it("sorts newest first", async () => {
+      // Set explicitly, as items created in one test can share a timestamp.
+      for (const [itemCode, createdAt] of [
+        ["CAM-1", "2026-01-01T00:00:00Z"],
+        ["LAP-1", "2026-01-03T00:00:00Z"],
+        ["AUD-1", "2026-01-02T00:00:00Z"],
+      ]) {
+        await prisma.item.update({ where: { itemCode }, data: { createdAt: new Date(createdAt) } });
+      }
+      await expect(names({ sort: "newest" })).resolves.toEqual([
+        "Dell Laptop",
+        "Boom Mic",
+        "Canon Camera",
+      ]);
+    });
+
+    it("sorts available items first, then by name", async () => {
+      await createTestItem("CAM-2", { name: "Alpha Camera", status: ItemStatus.CheckedOut });
+      await expect(names({ sort: "available" })).resolves.toEqual([
+        "Canon Camera",
+        "Dell Laptop",
+        "Alpha Camera",
+        "Boom Mic",
+      ]);
+    });
+
     it.each(["%", "_", "\\"])("treats %j as plain text, not a wildcard", async (q) => {
       await expect(names({ q })).resolves.toEqual([]);
     });
@@ -286,7 +320,9 @@ describe("itemService", () => {
     });
 
     it("ignores invalid filters from a URL", () => {
-      expect(query({ page: "abc", status: "Nope", q: "x".repeat(101) })).toEqual({ page: 1 });
+      expect(query({ page: "abc", status: "Nope", sort: "price", q: "x".repeat(101) })).toEqual({
+        page: 1,
+      });
       expect(query({ q: ["a", "b"] })).toEqual({ page: 1 });
     });
   });
