@@ -11,6 +11,7 @@ import { POST as cancelHold } from "@/app/api/requests/[id]/cancel-hold/route";
 import { POST as checkout } from "@/app/api/requests/[id]/checkout/route";
 import { POST as reject } from "@/app/api/requests/[id]/reject/route";
 import { GET as showRequest } from "@/app/api/requests/[id]/route";
+import AdminAuditPage from "@/app/admin/audit/page";
 import EditItemPage from "@/app/admin/items/[id]/edit/page";
 import NewItemPage from "@/app/admin/items/new/page";
 import AdminUsersPage from "@/app/admin/users/page";
@@ -225,6 +226,7 @@ describe("AC-06: a borrower attempts to reach what is not theirs", () => {
       ["staff loans", () => StaffLoansPage(pageProps())],
       ["staff history", () => StaffHistoryPage(pageProps())],
       ["users", () => AdminUsersPage()],
+      ["audit log", () => AdminAuditPage(pageProps())],
       ["add item", () => NewItemPage()],
       ["edit item", () => EditItemPage(pageProps({ id: pendingItemId }))],
     ];
