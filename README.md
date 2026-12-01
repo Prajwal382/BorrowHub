@@ -50,6 +50,7 @@ npm run docs:api          # generates API documentation in docs/api (open docs/a
 
 | Document                                             | Contents                                                                                                           |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| [CONTEXT.md](CONTEXT.md)                             | Start here: project context, architecture rules, decisions and commands in one place                               |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)         | System structure (MVC), design principles, and the critical algorithms                                             |
 | [docs/diagrams](docs/diagrams)                       | UML class diagrams and statecharts (PNG, SVG and Graphviz source; rebuild with `python docs/diagrams/generate.py`) |
 | [docs/ACCEPTANCE_TESTS.md](docs/ACCEPTANCE_TESTS.md) | Acceptance testcases AC-01 to AC-07, run through the UI with screenshots of every window                           |
