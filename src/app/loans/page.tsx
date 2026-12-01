@@ -36,7 +36,11 @@ async function MyLoans({ searchParams }: Pick<PageProps<"/loans">, "searchParams
                     {loan.item.name}
                   </Link>
                 </h2>
-                <LoanStatusBadge status={loan.status} overdue={loan.overdue} />
+                <LoanStatusBadge
+                  status={loan.status}
+                  overdue={loan.overdue}
+                  dueDate={loan.agreedDueDate}
+                />
               </div>
               <p className="text-sm text-muted">{loan.item.itemCode}</p>
               <p className="mt-2">
